@@ -2,7 +2,7 @@ const PositionComponent = (x, y, z, min_x = 0, min_y = 0, min_z = 0, max_x = 300
 const GraphicsComponent = (shape, shapeInfo) => ({ name: 'GraphicsComponent', shape, shapeInfo });
 const LifeComponent = (maxLife) => ({ name: "LifeComponent", maxLife, life });
 const ScoreComponent = () => ({ name: "ScoreComponent", socre: 0 });
-const GameStateComponent = (state) => ({ name: "GameStateComponent", state: 'running', hits: 0, leftControl: false, rightControl: false });
+const GameStateComponent = (state, lives =3) => ({ name: "GameStateComponent", state: 'running', hits: 0, leftControl: false, rightControl: false, lives : lives });
 const CollisionBoxComponent = (width, height) => ({ name: 'CollisionBoxComponent', width, height, hit: false });
 const VelocityComponent = (dx, dy) => ({ name: 'VelocityComponent', dx, dy });
 const PhysicsTag = () => ({ name: 'PhysicsTag' });

@@ -6,6 +6,7 @@ function sceneSetup() {
     entitites.Mur(0, 0, 5, 350);
     entitites.Mur(345, 0, 5, 350);
     entitites.Mur(0, 0, 350, 5);
+    entitites.Mur(0, 350, 350, 5);
     entitites.LoseZone(0, 350, 350, 20);
 
     entitites.Ball(150, 150, 10, 10, 0.1, 0.05);
