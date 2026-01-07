@@ -1,64 +1,65 @@
 import * as engine from "./engine.js";
 
-//Ball : Position,Velocity, BallTag,PhysicsTag, CollisionTag.
 function Ball(x, y, w, h, dx = 0, dy = 0) {
-    const gameObj1 = engine.ecs.createEntity();
-    engine.ecs.addComponent(gameObj1, engine.components.BallTag())
-    engine.ecs.addComponent(gameObj1, engine.components.PhysicsTag());
-    engine.ecs.addComponent(gameObj1, engine.components.PositionComponent(x, y, 1));
-    engine.ecs.addComponent(gameObj1, engine.components.VelocityComponent(dx, dy));//TODO
-    engine.ecs.addComponent(gameObj1, engine.components.RenderableTag());
-    engine.ecs.addComponent(gameObj1, engine.components.GraphicsComponent("rectangle", { w: w, h: h, color: 'red' }));
-    engine.ecs.addComponent(gameObj1, engine.components.CollisionTag());
-    engine.ecs.addComponent(gameObj1, engine.components.CollisionBoxComponent(w*.9, h*.9));
-    return gameObj1;
+    const e = engine.ecs.createEntity();
+    engine.ecs.addComponent(e, engine.components.BallTag());
+    engine.ecs.addComponent(e, engine.components.PhysicsTag());
+    engine.ecs.addComponent(e, engine.components.PositionComponent(x, y, 1));
+    engine.ecs.addComponent(e, engine.components.VelocityComponent(dx, dy));
+    engine.ecs.addComponent(e, engine.components.RenderableTag());
+    engine.ecs.addComponent(e, engine.components.GraphicsComponent("rectangle", { w: w, h: h, color: 'red' }));
+    engine.ecs.addComponent(e, engine.components.CollisionTag());
+    engine.ecs.addComponent(e, engine.components.CollisionBoxComponent(w * .9, h * .9));
+    return e;
 }
 
-
 function Raquette(x, y, w, h) {
-    const gameObj1 = engine.ecs.createEntity();
-    engine.ecs.addComponent(gameObj1, engine.components.RaquetteTag())
-    engine.ecs.addComponent(gameObj1, engine.components.PhysicsTag());
-    engine.ecs.addComponent(gameObj1, engine.components.PositionComponent(x, y, 0));
-    engine.ecs.addComponent(gameObj1, engine.components.RenderableTag());
-    engine.ecs.addComponent(gameObj1, engine.components.GraphicsComponent("rectangle", { w: w, h: h, color: 'blue' }));
-    engine.ecs.addComponent(gameObj1, engine.components.CollisionTag());
-    engine.ecs.addComponent(gameObj1, engine.components.CollisionBoxComponent(w, h));
-    return gameObj1;
-
+    const e = engine.ecs.createEntity();
+    engine.ecs.addComponent(e, engine.components.RaquetteTag());
+    engine.ecs.addComponent(e, engine.components.PhysicsTag());
+    engine.ecs.addComponent(e, engine.components.PositionComponent(x, y, 0));
+    engine.ecs.addComponent(e, engine.components.RenderableTag());
+    engine.ecs.addComponent(e, engine.components.GraphicsComponent("rectangle", { w: w, h: h, color: 'blue' }));
+    engine.ecs.addComponent(e, engine.components.CollisionTag());
+    engine.ecs.addComponent(e, engine.components.CollisionBoxComponent(w, h));
+    return e;
 }
 
 function Brique(x, y, w, h) {
-    const gameObj1 = engine.ecs.createEntity();
-    engine.ecs.addComponent(gameObj1, engine.components.BriqueTag())
-    engine.ecs.addComponent(gameObj1, engine.components.PositionComponent(x, y, 0));
-    engine.ecs.addComponent(gameObj1, engine.components.RenderableTag());
-    engine.ecs.addComponent(gameObj1, engine.components.GraphicsComponent("rectangle", { w: w, h: h, color: 'orange' }));
-    engine.ecs.addComponent(gameObj1, engine.components.CollisionTag());
-    engine.ecs.addComponent(gameObj1, engine.components.CollisionBoxComponent(w, h));
-    return gameObj1;
-
+    const e = engine.ecs.createEntity();
+    engine.ecs.addComponent(e, engine.components.BriqueTag());
+    engine.ecs.addComponent(e, engine.components.PositionComponent(x, y, 0));
+    engine.ecs.addComponent(e, engine.components.RenderableTag());
+    engine.ecs.addComponent(e, engine.components.GraphicsComponent("rectangle", { w: w, h: h, color: 'orange' }));
+    engine.ecs.addComponent(e, engine.components.CollisionTag());
+    engine.ecs.addComponent(e, engine.components.CollisionBoxComponent(w, h));
+    return e;
 }
 
 function Mur(x, y, w, h) {
-    const gameObj1 = engine.ecs.createEntity();
-    engine.ecs.addComponent(gameObj1, engine.components.MurTag())
-    engine.ecs.addComponent(gameObj1, engine.components.PositionComponent(x, y, 0));
-    engine.ecs.addComponent(gameObj1, engine.components.RenderableTag());
-    engine.ecs.addComponent(gameObj1, engine.components.GraphicsComponent("rectangle", { w: w, h: h, color: '#E1ABAE' }));
-    engine.ecs.addComponent(gameObj1, engine.components.CollisionTag());
-    engine.ecs.addComponent(gameObj1, engine.components.CollisionBoxComponent(w, h));
-    return gameObj1;
-
+    const e = engine.ecs.createEntity();
+    engine.ecs.addComponent(e, engine.components.MurTag());
+    engine.ecs.addComponent(e, engine.components.PositionComponent(x, y, 0));
+    engine.ecs.addComponent(e, engine.components.RenderableTag());
+    engine.ecs.addComponent(e, engine.components.GraphicsComponent("rectangle", { w: w, h: h, color: '#E1ABAE' }));
+    engine.ecs.addComponent(e, engine.components.CollisionTag());
+    engine.ecs.addComponent(e, engine.components.CollisionBoxComponent(w, h));
+    return e;
 }
 
+function LoseZone(x, y, w, h) {
+    const e = engine.ecs.createEntity();
+    engine.ecs.addComponent(e, engine.components.LoseZoneTag());
+    engine.ecs.addComponent(e, engine.components.PositionComponent(x, y, 0));
+    engine.ecs.addComponent(e, engine.components.CollisionTag());
+    engine.ecs.addComponent(e, engine.components.CollisionBoxComponent(w, h));
+    return e;
+}
 
 function GameState() {
-    const gameObj1 = engine.ecs.createEntity();
-    engine.ecs.addComponent(gameObj1, engine.components.GameStateComponent());
-    return gameObj1;
-
+    const e = engine.ecs.createEntity();
+    engine.ecs.addComponent(e, engine.components.GameStateComponent());
+    return e;
 }
 
-
-export { Ball, Raquette, Brique, Mur , GameState}
+export { Ball, Raquette, Brique, Mur, LoseZone, GameState };
