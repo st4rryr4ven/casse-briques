@@ -1,19 +1,17 @@
 import * as cpn from "./components.js";
 
-let initialized = false;
+let ballLostListener = null;
 
 export function lifeSystem(entities, components, ecs) {
+    if (ballLostListener) {
+        ecs.eventEmitter.off('ballLost', ballLostListener);
+    }
 
-    if (initialized) return;
-
-    ecs.eventEmitter.on('ballLost', ({ ball }) => {
-
+    ballLostListener = ({ ball }) => {
         for (const stateEntity of Object.getOwnPropertySymbols(
             components[cpn.GameStateComponent.name]
         )) {
-
             const gameState = components.GameStateComponent[stateEntity];
-
             if (gameState.state === "gameover") return;
 
             gameState.lives--;
@@ -24,10 +22,12 @@ export function lifeSystem(entities, components, ecs) {
                 ecs.eventEmitter.emit("gameover");
             }
         }
-    });
+    };
 
-    initialized = true;
+    ecs.eventEmitter.on('ballLost', ballLostListener);
 }
+
+
 
 
 

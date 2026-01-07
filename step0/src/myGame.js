@@ -37,6 +37,7 @@ window.onload = function () {
     engine.ecs.eventEmitter.on('hit', handleHit);
     engine.ecs.eventEmitter.on('ballLost', handleBallLost);
     engine.ecs.eventEmitter.on('gameover', handleGameover);
+    engine.ecs.eventEmitter.on('restart', handleRestart);
 
     engine.update();
 };
@@ -103,3 +104,19 @@ function handleRightDown() {
         engine.ecs.components.GameStateComponent[state].rightControl = true;
     }
 }
+
+function handleRestart() {
+
+    engine.ecs.entities.clear();
+    engine.ecs.components = {};
+    engine.ecs.entitiesToComponents = {};
+    engine.ecs.entitiesToRemove = [];
+
+    entitites.GameState();
+
+    sceneSetup();
+
+    engine.ecs.isRunning = true;
+    requestAnimationFrame(engine.update);
+}
+
