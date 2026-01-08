@@ -56,10 +56,30 @@ function LoseZone(x, y, w, h) {
     return e;
 }
 
+function Bonus(x, y, size, type) {
+    const colors = {
+        life: "#00c853",
+        raquetteSpeed: "#ffab00",
+        extraBall: "#aa00ff"
+    };
+
+    const e = engine.ecs.createEntity();
+    engine.ecs.addComponent(e, engine.components.BonusTag());
+    engine.ecs.addComponent(e, engine.components.BonusComponent(type));
+    engine.ecs.addComponent(e, engine.components.PhysicsTag());
+    engine.ecs.addComponent(e, engine.components.PositionComponent(x, y, 1));
+    engine.ecs.addComponent(e, engine.components.VelocityComponent(0, 0.10));
+    engine.ecs.addComponent(e, engine.components.RenderableTag());
+    engine.ecs.addComponent(e, engine.components.GraphicsComponent("rectangle", { w: size, h: size, color: colors[type] || "white" }));
+    engine.ecs.addComponent(e, engine.components.CollisionTag());
+    engine.ecs.addComponent(e, engine.components.CollisionBoxComponent(size, size));
+    return e;
+}
+
 function GameState() {
     const e = engine.ecs.createEntity();
     engine.ecs.addComponent(e, engine.components.GameStateComponent());
     return e;
 }
 
-export { Ball, Raquette, Brique, Mur, LoseZone, GameState };
+export { Ball, Raquette, Brique, Mur, LoseZone, Bonus, GameState };
