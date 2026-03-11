@@ -1,41 +1,9 @@
----
-title: "Mini Projet"
-subtitle: "Casse brique"
-author: "Abdelkader Gouaïch"
-date: "2023/2024"
-classoption:
-  - aspectratio=169
-theme: "Montpellier"
-
-header-includes:
-  - "\\usepackage{tikz}"
-  - "\\usepackage{longtable}"
-  - "\\usepackage{amssymb}"
-  - "\\usepackage{marvosym}"
-  - "\\usepackage{pifont}"
-  - \usepackage{tikz-3dplot}
-  - \usetikzlibrary{3d}
-  - \usetikzlibrary{shapes.geometric, calc}
-  - \usetikzlibrary{angles,quotes}
-
-  - \newcommand{\dir}[1]{\textbf{\Pisymbol{pzd}{43} Note importante :} Le répertoire de travail pour cette section est \texttt{#1}. }
-  - \newcommand{\todo}{\textbf{\ding{46} A faire :}}
-  - \newcommand{\tikzmark}[2]{\tikz[overlay,remember picture,baseline=(#1.base)] \node (#1) {#2};}
----
 
 # Introduction
 
-La séance présente un mini-projet qui sera évalué et noté.
+Notre mission consistait à développer l'implémentation d'un jeu de type casse-brique, un classique indémodable!
 
-Le projet a pour but de consolider votre compréhension des concepts clés que nous avons abordés dans ce module, notamment le rendu graphique avec WebGL et le système Entity-Component-System (ECS).
-
-Votre mission consiste à développer (ou étendre) l'implémentation d'un jeu de type casse-brique, un classique indémodable!
-
-Une logique de jeu de base est proposée avec un rendu graphique en HTML/CSS. Votre tâche principale sera de proposer un système de rendu en utilisant WebGL. Vous pouvez utiliser pour cela les concepts et fonctions présentés lors des séances précédentes.
-
-Une fois cette étape accomplie, nous vous proposons d'améliorer cette première implémentation avec un système de gestion de la défaite et des variations dans la mécanique de jeu.
-
-Mais avant cela, nous allons rappeler les principes d'ECS et présenter par la suite la conception du jeu casse-brique.
+Mais d'abord, nous allons rappeler les principes d'ECS et présenter par la suite la conception du jeu casse-brique.
 
 ## Rappels sur Entity-Component-System (ECS)
 
@@ -197,44 +165,3 @@ Il peut :
 - Créer et mettre à jour des éléments HTML pour représenter les entités.
 - Appliquer ou modifier des styles CSS pour ces éléments (comme la position, la taille, la couleur).
 - Gérer les animations ou les transitions visuelles.
-
-Votre objectif pour ce projet est de remplacer ce système de rendu avec `renderSystem.js` qui utilisera WebGL.
-
-# Travail à réaliser
-
-\dir{step0}
-
-## Préparation
-
-\todo
-
-- Lancez le jeu en ouvrant la page index.html avec liveServer.
-- Consultez le code des fichiers `myGame.js` et `engine.js`
-- Consultez le code des fichiers des systèmes
-- Consultez le code des fichiers des entités
-- Consultez le code des fichiers des composants
-
-## Le module de rendu
-
-\todo
-
-- Consultez en détail le code du système de rendu en CSS `renderSystemCSS.js`
-- Proposez votre implémentation du système de rendu en WebGL dans `renderSystem.js`
-- Modifiez la fonction `function init(htmlCanvasID)` dans `engine.js` pour remplacer l'ancien système de rendu avec le votre
-- Testez votre application
-
-## La gestion du gameover
-
-\todo
-
-- Vous remarquez que le joueur ne peut pas perdre pour l'instant
-- Proposez des entités pour gérer la perte de balle (si la raquette rate la balle)
-- Proposer une gestion de vies pour le joueur
-- Proposer une gestion du gameover si le joueur n'a plus de vie.
-
-## Variations créatives
-
-\todo
-
-- Proposez des variations de la mécanique de ce jeu élémentaire (plusieurs balles, des briques mouvantes etc...)
-- Proposez des effets visuels pour améliorer l'expérience de jeu
